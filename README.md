@@ -1,5 +1,7 @@
 # Hello MecSher
 
+> **Competition prototype, not a United Tractors product.** I made Hello MecSher during my internship at United Tractors for UT Digital Hackathon 2024, an internal United Tractors competition. It is not an official United Tractors or Komatsu application or service. The United Tractors name and logos belong to PT United Tractors Tbk, and Komatsu is a trademark of Komatsu Ltd. The other prototype from the same internship is [UT ACE](https://github.com/Wisnuaryo8/tennovators) (Innoventure 2024).
+
 Prototype web app for remote-first breakdown support on Komatsu heavy equipment covered by Garansi Plus. A client mechanic reports a broken unit, a certified specialist takes the case over chat and video call, and a coordinator dispatches a team to site only when the problem cannot be fixed remotely.
 
 The requirements come from the design requirement document in [`docs/DRD-Platform-Mekanik-Multi-Site.md`](docs/DRD-Platform-Mekanik-Multi-Site.md) (Indonesian). The UI is in Indonesian and uses the document's terms (P1 to P4, RFU, dispatch, berita acara).
