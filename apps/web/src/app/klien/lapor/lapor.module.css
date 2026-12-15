@@ -1,0 +1,261 @@
+.progress {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.progress span {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line-soft);
+}
+
+.progress span[data-on="true"] {
+  background: var(--yellow);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+.stepLabel {
+  font-family: var(--font-sf);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.panel {
+  max-width: 760px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 30%);
+}
+
+.footer > * {
+  min-width: 140px;
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.unitTile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 96px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+}
+
+.unitTile:hover {
+  border-color: var(--gold);
+}
+
+.unitTile[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.unitTile strong {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.unitTile span {
+  font-family: var(--font-sf);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.danger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bigChoice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 96px;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.bigChoice strong {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.bigChoice span {
+  font-family: var(--font-sf);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bigChoice:hover {
+  border-color: var(--gold);
+}
+
+.bigChoice[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--yellow-soft);
+}
+
+.bigChoiceDanger[aria-checked="true"] {
+  border-color: var(--danger);
+  background: var(--danger-wash);
+}
+
+.chipInput {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 4px 0 10px;
+  border-radius: 6px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-sf);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.chip button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.chip button:hover {
+  background: var(--line-soft);
+}
+
+.files {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.file {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-soft);
+}
+
+.file img,
+.file video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.file p {
+  padding: 8px;
+  font-family: var(--font-sf);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.fileRemove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.fileRemove:hover {
+  background: #fff;
+}
+
+.fileState {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4px 6px;
+  background: rgba(44, 46, 52, 0.75);
+  color: #fff;
+  font-family: var(--font-sf);
+  font-size: 11.5px;
+}
+
+.addFile {
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  aspect-ratio: 1;
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  font-family: var(--font-sf);
+  font-weight: 600;
+  font-size: 13px;
+  text-align: center;
+}
+
+.addFile:hover {
+  border-color: var(--gold);
+  background: var(--yellow-wash);
+}
+
+.summaryPrio {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .danger {
+    grid-template-columns: 1fr;
+  }
+
+  .footer > * {
+    flex: 1;
+    min-width: 0;
+  }
+}

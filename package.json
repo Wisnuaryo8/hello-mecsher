@@ -1,0 +1,30 @@
+{
+  "name": "hello-mecsher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prototype website dukungan breakdown alat berat Komatsu: Portal Klien, Portal Mekanik Spesialis, Dashboard Admin.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "npm run build -w @mecsher/domain && npm run db:setup -w @mecsher/api",
+    "db": "npm run db:start -w @mecsher/api",
+    "dev:api": "npm run start:dev -w @mecsher/api",
+    "dev:web": "npm run dev -w @mecsher/web",
+    "build": "npm run build -w @mecsher/domain && npm run build -w @mecsher/api && npm run build -w @mecsher/web",
+    "lint": "npm run lint -w @mecsher/api && npm run lint -w @mecsher/web",
+    "test": "npm run test -w @mecsher/domain && npm run test -w @mecsher/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true,
+    "esbuild@0.28.2": true,
+    "@embedded-postgres/windows-x64@17.12.0-beta.19": true,
+    "@scarf/scarf": false
+  }
+}

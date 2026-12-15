@@ -1,0 +1,22 @@
+{
+  "name": "@mecsher/domain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Enum, label, dan aturan bisnis bersama untuk web dan API.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test \"dist/test/*.test.js\""
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

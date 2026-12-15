@@ -1,0 +1,25 @@
+# PostgreSQL for machines that have Docker. Without Docker, use `npm run db`
+# (embedded PostgreSQL from apps/api/scripts/local-db.ts) instead.
+#
+#   POSTGRES_PASSWORD=<password from DATABASE_URL in apps/api/.env> docker compose -f infra/docker-compose.yml up -d
+#   npm exec -w @mecsher/api -- prisma db push && npm run db:seed -w @mecsher/api
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mecsher
+      POSTGRES_DB: mecsher
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD to the password used in apps/api/.env DATABASE_URL}
+    ports:
+      - "54329:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mecsher -d mecsher"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

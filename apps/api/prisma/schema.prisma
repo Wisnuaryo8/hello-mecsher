@@ -1,0 +1,774 @@
+// Skema database Hello MecSher (DRD Bagian 18).
+// Waktu disimpan dalam UTC; tampilan memakai zona waktu site klien (MS-07).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT_MECHANIC
+  CLIENT_PIC
+  SPECIALIST
+  TECH_LEAD
+  COORDINATOR
+  SITE_MANAGER
+  SUPER_ADMIN
+}
+
+enum ModelFamily {
+  PC
+  HD
+  HM
+  D
+  WA
+  GD
+  ELECTRIC_DRIVE
+}
+
+enum SystemArea {
+  ENGINE
+  HYDRAULIC
+  ELECTRICAL
+  POWERTRAIN
+  UNDERCARRIAGE
+  BRAKE_STEERING
+  AC_CABIN
+}
+
+enum UnitStatus {
+  STOP
+  DERATE
+  RUNNING
+  CONSULT
+}
+
+enum Criticality {
+  A
+  B
+  C
+}
+
+enum Priority {
+  P1
+  P2
+  P3
+  P4
+}
+
+enum CaseStatus {
+  NEW
+  AWAITING_SPECIALIST
+  COORDINATOR_QUEUE
+  REMOTE_ACTIVE
+  WAITING_CLIENT
+  ONSITE_PROPOSED
+  ONSITE_APPROVAL
+  ONSITE_SCHEDULED
+  ONSITE_ACTIVE
+  AWAITING_CONFIRMATION
+  CLOSED
+  REOPENED
+  CANCELLED
+}
+
+enum ResolutionType {
+  REMOTE_FIX
+  TEMP_FIX
+  ONSITE_FIX
+  NO_FAULT_FOUND
+  CLIENT_SELF_HANDLED
+}
+
+enum DispatchStatus {
+  PROPOSED
+  PENDING_APPROVAL
+  APPROVED
+  PREPARING
+  EN_ROUTE
+  ON_SITE
+  WORKING
+  WAITING
+  TEST_RUN
+  COMPLETED
+  CANCELLED
+}
+
+enum RiskLevel {
+  VISUAL
+  MEASURE
+  PHYSICAL
+}
+
+enum Availability {
+  AVAILABLE
+  BUSY
+  ON_CALL
+  OFFLINE
+}
+
+enum CameraPolicy {
+  VIDEO
+  PHOTO_ONLY
+  NO_CAMERA
+}
+
+enum TravelZone {
+  A
+  B
+  C
+}
+
+enum ServiceCalendar {
+  BUSINESS_HOURS
+  H24
+}
+
+enum SlaTarget {
+  ACCEPT
+  FIRST_RESPONSE
+  DECISION
+  ARRIVAL
+}
+
+enum AssignmentStatus {
+  OFFERED
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  CANCELLED
+  INVITED
+}
+
+enum AssignmentRole {
+  PRIMARY
+  SECOND_OPINION
+}
+
+enum ConversationType {
+  CASE
+  CASE_INTERNAL
+}
+
+enum MessageType {
+  TEXT
+  IMAGE
+  VIDEO
+  DOCUMENT
+  SYSTEM
+  CARD
+}
+
+enum ApprovalType {
+  DISPATCH_SITE_MANAGER
+  ADDITIONAL_WORK
+  KB_PUBLISH
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum KbStatus {
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+  RETIRED
+}
+
+enum GuidedStepStatus {
+  SENT
+  DONE
+}
+
+model ServiceSite {
+  id              String          @id @default(cuid())
+  code            String          @unique
+  name            String
+  timezone        String
+  serviceCalendar ServiceCalendar @default(BUSINESS_HOURS)
+  businessStart   String          @default("07:00")
+  businessEnd     String          @default("19:00")
+  createdAt       DateTime        @default(now())
+
+  primaryFor ClientSite[]      @relation("PrimaryServiceSite")
+  backupFor  ClientSite[]      @relation("BackupServiceSite")
+  mechanics  MechanicProfile[]
+  shifts     OnCallShift[]
+  users      User[]
+}
+
+model ClientCompany {
+  id        String   @id @default(cuid())
+  name      String
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+
+  sites ClientSite[]
+  users User[]
+  cases Case[]
+}
+
+model ClientSite {
+  id                   String       @id @default(cuid())
+  clientId             String
+  name                 String
+  lat                  Float
+  lng                  Float
+  timezone             String
+  primaryServiceSiteId String
+  backupServiceSiteId  String
+  travelZone           TravelZone
+  accessRequirements   Json
+  cameraPolicy         CameraPolicy @default(VIDEO)
+  ertContact           String
+  createdAt            DateTime     @default(now())
+
+  client             ClientCompany @relation(fields: [clientId], references: [id])
+  primaryServiceSite ServiceSite   @relation("PrimaryServiceSite", fields: [primaryServiceSiteId], references: [id])
+  backupServiceSite  ServiceSite   @relation("BackupServiceSite", fields: [backupServiceSiteId], references: [id])
+  units              Unit[]
+  cases              Case[]
+}
+
+model Unit {
+  id           String      @id @default(cuid())
+  clientSiteId String
+  unitCode     String
+  brand        String      @default("KOMATSU")
+  modelFamily  ModelFamily
+  model        String
+  serialNo     String
+  year         Int
+  hourMeter    Int
+  criticality  Criticality
+  qrToken      String      @unique
+  createdAt    DateTime    @default(now())
+
+  clientSite ClientSite @relation(fields: [clientSiteId], references: [id])
+  warranties Warranty[]
+  cases      Case[]
+
+  @@unique([clientSiteId, unitCode])
+}
+
+model Warranty {
+  id         String   @id @default(cuid())
+  unitId     String
+  type       String   @default("GARANSI_PLUS")
+  warrantyNo String
+  startDate  DateTime
+  endDate    DateTime
+  hmLimit    Int?
+  source     String   @default("MANUAL")
+  createdAt  DateTime @default(now())
+
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id              String    @id @default(cuid())
+  name            String
+  email           String    @unique
+  passwordHash    String
+  status          String    @default("ACTIVE")
+  role            Role
+  clientId        String?
+  serviceSiteId   String?
+  scopeSiteIds    String[]
+  isPartner       Boolean   @default(false)
+  organization    String?
+  termsAcceptedAt DateTime?
+  createdAt       DateTime  @default(now())
+
+  client        ClientCompany?   @relation(fields: [clientId], references: [id])
+  serviceSite   ServiceSite?     @relation(fields: [serviceSiteId], references: [id])
+  mechanic      MechanicProfile?
+  notifications Notification[]
+}
+
+model MechanicProfile {
+  userId            String       @id
+  homeServiceSiteId String
+  employeeNo        String
+  level             Int
+  availability      Availability @default(AVAILABLE)
+  updatedAt         DateTime     @updatedAt
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  homeServiceSite ServiceSite      @relation(fields: [homeServiceSiteId], references: [id])
+  competencies    Competency[]
+  shifts          OnCallShift[]
+  assignments     CaseAssignment[]
+  dispatchRoles   DispatchMember[]
+}
+
+model Competency {
+  id            String      @id @default(cuid())
+  mechanicId    String
+  modelFamily   ModelFamily
+  system        SystemArea
+  level         Int
+  certificateNo String
+  validUntil    DateTime
+  createdAt     DateTime    @default(now())
+
+  mechanic MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+}
+
+model OnCallShift {
+  id            String   @id @default(cuid())
+  mechanicId    String
+  serviceSiteId String
+  startAt       DateTime
+  endAt         DateTime
+
+  mechanic    MechanicProfile @relation(fields: [mechanicId], references: [userId], onDelete: Cascade)
+  serviceSite ServiceSite     @relation(fields: [serviceSiteId], references: [id])
+}
+
+model Case {
+  id                  String          @id @default(cuid())
+  caseNo              String          @unique
+  clientId            String
+  clientSiteId        String
+  unitId              String
+  warrantyCovered     Boolean
+  warrantyLabel       String
+  reportedById        String
+  emergency           Boolean         @default(false)
+  unitStatus          UnitStatus
+  safetyFlag          Boolean         @default(false)
+  priority            Priority
+  priorityReason      String
+  symptomCategory     SystemArea
+  symptomText         String
+  faultCodes          String[]
+  hourMeter           Int
+  status              CaseStatus      @default(NEW)
+  outsideServiceHours Boolean         @default(false)
+  resolutionType      ResolutionType?
+  rootCauseSystem     SystemArea?
+  rootCauseComponent  String?
+  rootCause           String?
+  actionTaken         String?
+  partsRecommended    String?
+  partsUsed           String?
+  mustOnsite          Boolean         @default(false)
+  mustOnsiteItemId    String?
+  stopWorkActive      Boolean         @default(false)
+  parentCaseId        String?
+  reopenCount         Int             @default(0)
+  rating              Int?
+  ratingComment       String?
+  breakdownStartedAt  DateTime        @default(now())
+  firstResponseAt     DateTime?
+  resolvedAt          DateTime?
+  rfuAt               DateTime?
+  closedAt            DateTime?
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  version             Int             @default(0)
+
+  client        ClientCompany       @relation(fields: [clientId], references: [id])
+  clientSite    ClientSite          @relation(fields: [clientSiteId], references: [id])
+  unit          Unit                @relation(fields: [unitId], references: [id])
+  parent        Case?               @relation("FollowUp", fields: [parentCaseId], references: [id])
+  followUps     Case[]              @relation("FollowUp")
+  assignments   CaseAssignment[]
+  history       CaseStatusHistory[]
+  timers        SlaTimer[]
+  conversations Conversation[]
+  sessions      RemoteSession[]
+  steps         GuidedStep[]
+  checklists    SafetyChecklist[]
+  dispatches    Dispatch[]
+  report        ServiceReport?
+  stopWorks     StopWorkEvent[]
+  attachments   CaseAttachment[]
+
+  @@index([status])
+  @@index([clientId])
+}
+
+model CaseAttachment {
+  caseId       String
+  attachmentId String
+
+  case       Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  attachment Attachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+
+  @@id([caseId, attachmentId])
+}
+
+model CaseAssignment {
+  id             String           @id @default(cuid())
+  caseId         String
+  mechanicId     String
+  role           AssignmentRole   @default(PRIMARY)
+  status         AssignmentStatus @default(OFFERED)
+  round          Int              @default(1)
+  offeredAt      DateTime         @default(now())
+  expiresAt      DateTime?
+  acceptedAt     DateTime?
+  declinedAt     DateTime?
+  declinedReason String?
+  endedAt        DateTime?
+
+  case     Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  mechanic MechanicProfile @relation(fields: [mechanicId], references: [userId])
+
+  @@index([mechanicId, status])
+}
+
+model CaseStatusHistory {
+  id         String      @id @default(cuid())
+  caseId     String
+  fromStatus CaseStatus?
+  toStatus   CaseStatus
+  actorId    String?
+  reason     String?
+  createdAt  DateTime    @default(now())
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model SlaTimer {
+  id          String    @id @default(cuid())
+  caseId      String
+  target      SlaTarget
+  startedAt   DateTime  @default(now())
+  dueAt       DateTime
+  minutes     Int
+  pausedMs    Int       @default(0)
+  pausedAt    DateTime?
+  warned50At  DateTime?
+  warned80At  DateTime?
+  metAt       DateTime?
+  breachedAt  DateTime?
+  cancelledAt DateTime?
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([metAt, breachedAt, cancelledAt])
+}
+
+model Conversation {
+  id      String           @id @default(cuid())
+  caseId  String
+  type    ConversationType
+  lastSeq Int              @default(0)
+
+  case     Case          @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  messages Message[]
+  reads    MessageRead[]
+
+  @@unique([caseId, type])
+}
+
+model Message {
+  id             String      @id @default(cuid())
+  conversationId String
+  seq            Int
+  senderId       String?
+  clientMsgId    String?
+  type           MessageType
+  body           String      @default("")
+  attachmentId   String?
+  card           Json?
+  createdAt      DateTime    @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  attachment   Attachment?  @relation(fields: [attachmentId], references: [id])
+
+  @@unique([conversationId, seq])
+  @@unique([conversationId, clientMsgId])
+}
+
+model MessageRead {
+  conversationId String
+  userId         String
+  lastReadSeq    Int    @default(0)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@id([conversationId, userId])
+}
+
+model Attachment {
+  id           String   @id @default(cuid())
+  key          String   @unique
+  fileName     String
+  mime         String
+  size         Int
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  messages  Message[]
+  cases     CaseAttachment[]
+  snapshots SessionSnapshot[]
+  photos    DispatchPhoto[]
+}
+
+model RemoteSession {
+  id             String    @id @default(cuid())
+  caseId         String
+  provider       String
+  roomId         String    @unique
+  startedById    String
+  startedAt      DateTime  @default(now())
+  endedAt        DateTime?
+  participants   Json
+  qualitySummary Json?
+  dataSaverUsed  Boolean   @default(false)
+
+  case      Case              @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  snapshots SessionSnapshot[]
+}
+
+model SessionSnapshot {
+  id           String   @id @default(cuid())
+  sessionId    String
+  attachmentId String
+  annotation   Json?
+  createdById  String
+  createdAt    DateTime @default(now())
+
+  session    RemoteSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  attachment Attachment    @relation(fields: [attachmentId], references: [id])
+}
+
+model GuidedStep {
+  id             String           @id @default(cuid())
+  caseId         String
+  seq            Int
+  instruction    String
+  referenceValue String?
+  riskLevel      RiskLevel
+  status         GuidedStepStatus @default(SENT)
+  clientResult   String?
+  completedById  String?
+  completedAt    DateTime?
+  createdById    String
+  createdAt      DateTime         @default(now())
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@unique([caseId, seq])
+}
+
+model SafetyChecklist {
+  id              String   @id @default(cuid())
+  caseId          String
+  templateVersion Int
+  items           Json
+  confirmedById   String
+  confirmedAt     DateTime @default(now())
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model StopWorkEvent {
+  id           String    @id @default(cuid())
+  caseId       String
+  actorId      String
+  reason       String
+  createdAt    DateTime  @default(now())
+  resolvedAt   DateTime?
+  resolvedById String?
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model Dispatch {
+  id                    String         @id @default(cuid())
+  caseId                String
+  status                DispatchStatus @default(PROPOSED)
+  recommendation        Json
+  recommendedById       String
+  scheduledAt           DateTime?
+  readiness             Json?
+  notes                 String?
+  needsSiteManager      Boolean        @default(false)
+  siteManagerReason     String?
+  emergencyOverride     Boolean        @default(false)
+  siteManagerApprovedAt DateTime?
+  accessRequestedAt     DateTime?
+  accessDueAt           DateTime?
+  accessConfirmedById   String?
+  accessConfirmedAt     DateTime?
+  accessInfo            Json?
+  confirmationMode      String?
+  departedAt            DateTime?
+  arrivedAt             DateTime?
+  checkInLat            Float?
+  checkInLng            Float?
+  checkInDistanceM      Int?
+  workStartedAt         DateTime?
+  testRunAt             DateTime?
+  testRunPassed         Boolean?
+  testRunNotes          String?
+  completedAt           DateTime?
+  cancelledAt           DateTime?
+  cancelReason          String?
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  case           Case             @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  members        DispatchMember[]
+  additionalWork AdditionalWork[]
+  photos         DispatchPhoto[]
+}
+
+model DispatchMember {
+  dispatchId String
+  mechanicId String
+  isLead     Boolean @default(false)
+
+  dispatch Dispatch        @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  mechanic MechanicProfile @relation(fields: [mechanicId], references: [userId])
+
+  @@id([dispatchId, mechanicId])
+}
+
+model DispatchPhoto {
+  id           String   @id @default(cuid())
+  dispatchId   String
+  attachmentId String
+  kind         String
+  createdAt    DateTime @default(now())
+
+  dispatch   Dispatch   @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+  attachment Attachment @relation(fields: [attachmentId], references: [id])
+}
+
+model AdditionalWork {
+  id                 String         @id @default(cuid())
+  dispatchId         String
+  description        String
+  parts              String
+  extraDowntimeHours Float
+  status             ApprovalStatus @default(PENDING)
+  createdById        String
+  decidedById        String?
+  decidedAt          DateTime?
+  createdAt          DateTime       @default(now())
+
+  dispatch Dispatch @relation(fields: [dispatchId], references: [id], onDelete: Cascade)
+}
+
+model ServiceReport {
+  id         String    @id @default(cuid())
+  caseId     String    @unique
+  signerName String?
+  signature  String?
+  signedById String?
+  signedAt   DateTime?
+  createdAt  DateTime  @default(now())
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model KbArticle {
+  id            String      @id @default(cuid())
+  title         String
+  modelFamily   ModelFamily
+  system        SystemArea
+  faultCodes    String[]
+  symptoms      String
+  steps         String
+  safetyNotes   String      @default("")
+  version       Int         @default(1)
+  status        KbStatus    @default(DRAFT)
+  isPlaceholder Boolean     @default(false)
+  authorId      String
+  reviewerId    String?
+  sourceCaseIds String[]
+  publishedAt   DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model ApprovalRequest {
+  id            String         @id @default(cuid())
+  type          ApprovalType
+  referenceId   String
+  caseId        String?
+  status        ApprovalStatus @default(PENDING)
+  requestedById String
+  approverRole  Role
+  serviceSiteId String?
+  title         String
+  dueAt         DateTime
+  snapshot      Json
+  createdAt     DateTime       @default(now())
+  decidedAt     DateTime?
+
+  actions ApprovalAction[]
+
+  @@index([status, approverRole])
+}
+
+model ApprovalAction {
+  id        String   @id @default(cuid())
+  requestId String
+  actorId   String
+  action    String
+  comment   String   @default("")
+  createdAt DateTime @default(now())
+
+  request ApprovalRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id            String   @id @default(cuid())
+  actorId       String?
+  actorName     String?
+  action        String
+  entityType    String
+  entityId      String
+  caseId        String?
+  serviceSiteId String?
+  before        Json?
+  after         Json?
+  reason        String?
+  createdAt     DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  link      String?
+  urgent    Boolean   @default(false)
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model EmailOutbox {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
