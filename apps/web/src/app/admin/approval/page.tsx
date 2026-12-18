@@ -245,7 +245,7 @@ export default function Approvals() {
             <Field label={deciding.approve ? "Komentar (opsional)" : "Alasan penolakan"} htmlFor="ap-comment">
               <textarea id="ap-comment" className={ui.textarea} rows={3} value={comment} onChange={(e) => setComment(e.target.value)} />
             </Field>
-            {error && <Notice tone="danger">{error}</Notice>}
+            {error && <Notice tone="error">{error}</Notice>}
             <div className={ui.actions}>
               <button type="button" className={ui.secondary} onClick={() => setDeciding(null)}>
                 Batal

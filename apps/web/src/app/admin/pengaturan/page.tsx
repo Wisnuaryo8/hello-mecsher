@@ -103,7 +103,7 @@ export default function SettingsPage() {
           </>
         )}
       </PageHead>
-      {error && <Notice tone="danger">{error}</Notice>}
+      {error && <Notice tone="error">{error}</Notice>}
       {saved && <Notice tone="ok">Pengaturan tersimpan.</Notice>}
       {!edit && <Notice>Hanya Super Admin yang dapat mengubah nilai di halaman ini.</Notice>}
 

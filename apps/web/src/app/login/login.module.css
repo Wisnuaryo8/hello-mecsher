@@ -127,7 +127,7 @@
 }
 
 .control[data-invalid="true"] {
-  border-color: var(--danger);
+  border-color: var(--error);
 }
 
 .control input {
@@ -175,17 +175,18 @@
   font-family: var(--font-sf);
   font-size: 13px;
   line-height: 19px;
-  color: var(--danger);
+  color: var(--error);
 }
 
 .formError {
   padding: 10px 12px;
   border-radius: 6px;
-  background: var(--danger-wash);
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--error);
   font-family: var(--font-sf);
   font-size: 14px;
   line-height: 20px;
-  color: #6e1414;
+  color: var(--ink);
 }
 
 .submit {

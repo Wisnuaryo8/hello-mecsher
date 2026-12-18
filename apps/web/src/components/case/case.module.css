@@ -156,9 +156,11 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 16px;
-  padding: 14px 18px;
+  padding: 14px 18px 14px 34px;
   border-radius: 12px;
-  background: var(--danger);
+  background:
+    var(--hazard) 0 0 / 16px 100% no-repeat,
+    var(--ink);
   color: #fff;
 }
 
@@ -174,24 +176,35 @@
   line-height: 20px;
 }
 
+.stopBanner strong {
+  color: var(--yellow);
+}
+
 .stopBanner button {
-  background: #fff;
-  color: var(--danger);
+  border-color: var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
 }
 
 .stopBanner button:hover {
-  background: var(--danger-wash);
+  border-color: #f2c900;
+  background: #f2c900;
 }
 
 .emergency {
-  padding: 12px 16px;
+  padding: 22px 16px 12px;
   border-radius: 10px;
-  background: var(--danger-wash);
-  box-shadow: inset 0 0 0 1.5px var(--danger);
+  background:
+    var(--hazard) 0 0 / 100% 8px no-repeat,
+    var(--ink);
   font-family: var(--font-sf);
   font-size: 14.5px;
   line-height: 22px;
-  color: #5c1010;
+  color: #fff;
+}
+
+.emergency strong {
+  color: var(--yellow);
 }
 
 .emergency strong {
@@ -308,7 +321,7 @@
 }
 
 .bubbleFailed {
-  box-shadow: inset 0 0 0 1.5px var(--danger) !important;
+  box-shadow: inset 0 0 0 1.5px var(--error) !important;
 }
 
 .receipt {
@@ -364,7 +377,9 @@
   color: var(--link);
 }
 
+/* flex: none, or the column squeezes the card and overflow: hidden cuts its body off. */
 .card {
+  flex: none;
   width: min(100%, 440px);
   overflow: hidden;
   border-radius: 10px;
@@ -388,9 +403,27 @@
   color: #fff;
 }
 
-.cardBand[data-tone="danger"] {
-  background: var(--danger);
+.cardBand[data-tone="hazard"] {
+  padding-left: 26px;
+  background:
+    var(--hazard) 0 0 / 14px 100% no-repeat,
+    var(--ink);
   color: #fff;
+}
+
+.hazardNote {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hazardNote::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--hazard);
 }
 
 .cardBody {
@@ -549,8 +582,9 @@
 }
 
 .step[data-done="true"] .stepNo {
-  background: var(--ok);
-  color: #fff;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
 .stepText {
@@ -573,9 +607,11 @@
 }
 
 .riskPhysical {
-  background: var(--danger-wash);
-  color: var(--danger);
-  box-shadow: inset 0 0 0 1px #e9a9a9;
+  padding-left: 16px;
+  background:
+    var(--hazard) 0 0 / 8px 100% no-repeat,
+    var(--ink);
+  color: var(--yellow);
 }
 
 .result {

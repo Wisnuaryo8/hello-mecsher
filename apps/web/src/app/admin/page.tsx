@@ -40,19 +40,20 @@ export default function LiveBoard() {
   }, [q.data, filter, search]);
 
   const st = q.data?.stats;
-  const tiles: { id: Filter; label: string; value: number | undefined; alert?: boolean }[] = [
+  // hazard: something is critical at a site. action: the coordinator has work waiting.
+  const tiles: { id: Filter; label: string; value: number | undefined; mark?: "hazard" | "action" }[] = [
     { id: "all", label: "Kasus terbuka", value: st?.open },
-    { id: "P1", label: "P1 Kritis", value: st?.P1, alert: !!st?.P1 },
+    { id: "P1", label: "P1 Kritis", value: st?.P1, mark: st?.P1 ? "hazard" : undefined },
     { id: "P2", label: "P2 Tinggi", value: st?.P2 },
-    { id: "queue", label: "Antrean coordinator", value: st?.queue, alert: !!st?.queue },
-    { id: "breached", label: "SLA terlewat", value: st?.breached, alert: !!st?.breached },
+    { id: "queue", label: "Antrean coordinator", value: st?.queue, mark: st?.queue ? "action" : undefined },
+    { id: "breached", label: "SLA terlewat", value: st?.breached, mark: st?.breached ? "hazard" : undefined },
     { id: "onsite", label: "Dispatch berjalan", value: st?.onsite },
     { id: "outsideWarranty", label: "Di luar Garansi Plus", value: st?.outsideWarranty },
   ];
 
   return (
     <>
-      <PageHead title="Papan kasus live" sub="Diurutkan prioritas lalu sisa SLA. Baris merah berarti SLA sudah terlewat.">
+      <PageHead title="Papan kasus live" sub="Diurutkan prioritas lalu sisa SLA. Baris bergaris kuning-hitam berarti SLA sudah terlewat.">
         {q.data && q.data.timeScale > 1 && <span className={`${ui.tag} ${ui.statusAction}`}>Faktor waktu demo {q.data.timeScale}x</span>}
       </PageHead>
       {q.isLoading && <Loading />}
@@ -61,7 +62,7 @@ export default function LiveBoard() {
         <>
           <div className={p.stats} role="group" aria-label="Filter cepat">
             {tiles.map((t) => (
-              <button key={t.id} type="button" className={`${p.stat} ${t.alert ? p.statAlert : ""}`} aria-pressed={filter === t.id} onClick={() => setFilter(t.id)}>
+              <button key={t.id} type="button" className={`${p.stat} ${t.mark === "hazard" ? p.statHazard : t.mark === "action" ? p.statAction : ""}`} aria-pressed={filter === t.id} onClick={() => setFilter(t.id)}>
                 <span>{t.label}</span>
                 <strong>{t.value ?? 0}</strong>
               </button>
@@ -95,7 +96,7 @@ export default function LiveBoard() {
                   {rows.map((c) => {
                     const left = c.sla ? new Date(c.sla.dueAt).getTime() - now : null;
                     return (
-                      <tr key={c.id} style={c.breached ? { background: "var(--danger-wash)" } : left !== null && left < 5 * 60_000 && !c.sla?.pausedAt ? { background: "var(--yellow-wash)" } : undefined}>
+                      <tr key={c.id} data-sla={c.breached ? "breach" : left !== null && left < 5 * 60_000 && !c.sla?.pausedAt ? "near" : undefined}>
                         <td>
                           <PriorityTag priority={c.priority} short />
                         </td>
@@ -124,7 +125,7 @@ export default function LiveBoard() {
                           {c.stopWorkActive && (
                             <>
                               <br />
-                              <span className={`${ui.tag} ${ui.statusWarn}`}>Stop work</span>
+                              <span className={`${ui.tag} ${ui.hazardTag}`}>Stop work</span>
                             </>
                           )}
                         </td>

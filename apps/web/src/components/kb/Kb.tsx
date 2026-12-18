@@ -174,8 +174,8 @@ export function KbArticleView({ id, area }: { id: string; area: Area }) {
           </p>
         </section>
         {k.safetyNotes && (
-          <section className={ui.card} style={{ boxShadow: "var(--shadow-card), inset 0 0 0 2px var(--danger)" }}>
-            <h2 style={{ fontWeight: 600, fontSize: 16, color: "var(--danger)", marginBottom: 8 }}>Catatan keselamatan</h2>
+          <section className={`${ui.card} ${ui.hazardCard}`}>
+            <h2 style={{ fontWeight: 600, fontSize: 16, marginBottom: 8 }}>Catatan keselamatan</h2>
             <p className={ui.dialogText} style={{ whiteSpace: "pre-wrap" }}>
               {k.safetyNotes}
             </p>

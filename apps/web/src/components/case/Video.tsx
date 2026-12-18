@@ -315,7 +315,7 @@ export function VideoCall({ c, me, sessionId, onClose }: { c: CaseDetail; me: Me
               {dataSaver ? " · hemat data" : ""}
             </span>
           </div>
-          {error && <p className={`${v.banner} ${v.bannerDanger}`}>{error}</p>}
+          {error && <p className={`${v.banner} ${v.bannerError}`}>{error}</p>}
           {policyNote && <p className={v.banner}>{policyNote}</p>}
           {suggestSaver && !dataSaver && info?.allowVideo && (
             <p className={v.banner} role="alert">
@@ -325,7 +325,7 @@ export function VideoCall({ c, me, sessionId, onClose }: { c: CaseDetail; me: Me
               </button>
             </p>
           )}
-          {c.stopWorkActive && <p className={`${v.banner} ${v.bannerDanger}`}>Stop work aktif. Hentikan semua pekerjaan fisik di unit.</p>}
+          {c.stopWorkActive && <p className={`${v.banner} ${v.bannerHazard}`}>Stop work aktif. Hentikan semua pekerjaan fisik di unit.</p>}
           {notice && (
             <p className={v.banner} role="status">
               {notice}

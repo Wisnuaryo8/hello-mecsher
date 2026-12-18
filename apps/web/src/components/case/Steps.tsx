@@ -50,7 +50,7 @@ export function StepsPanel({ c, onMustOnsite }: { c: CaseDetail; onMustOnsite: (
         ) : null}
 
         {c.mustOnsite && (
-          <Notice tone="danger">
+          <Notice tone="hazard">
             <strong>Pekerjaan wajib on-site.</strong> Langkah fisik untuk pekerjaan ini terkunci dan tidak bisa dipandu remote.
           </Notice>
         )}
@@ -220,7 +220,7 @@ function StepForm({ c, onMustOnsite }: { c: CaseDetail; onMustOnsite: (itemId: s
             </select>
           </Field>
         )}
-        {blocked && !mustItem && <Notice tone="danger">{c.permissions.physicalBlockedReason ?? "Langkah kerja fisik belum bisa dikirim."}</Notice>}
+        {blocked && !mustItem && <Notice tone="hazard">{c.permissions.physicalBlockedReason ?? "Langkah kerja fisik belum bisa dikirim."}</Notice>}
         {error && (
           <p className={ui.error} role="alert">
             {error}

@@ -237,7 +237,7 @@ function Clients() {
           </button>
         </form>
       )}
-      {error && <Notice tone="danger">{error}</Notice>}
+      {error && <Notice tone="error">{error}</Notice>}
       {q.data.map((c) => (
         <section key={c.id} className={ui.card}>
           <div className={ui.cardHead}>

@@ -250,7 +250,7 @@ function ReportWizard() {
         </Notice>
       )}
       {d.queued && (
-        <Notice tone="danger">
+        <Notice tone="error">
           <strong>Sinyal hilang.</strong> Laporan tersimpan di perangkat ini dan dikirim otomatis saat online kembali. Jangan tutup halaman ini.{" "}
           <button type="button" className={ui.textLink} onClick={() => void submit()}>
             Coba kirim sekarang
@@ -295,7 +295,7 @@ function ReportWizard() {
                 </button>
               </div>
             )}
-            {qrError && <Notice tone="danger">{qrError}</Notice>}
+            {qrError && <Notice tone="error">{qrError}</Notice>}
             {!scanning && (
               <>
                 <p className={ui.label}>Atau pilih unit</p>
@@ -333,7 +333,7 @@ function ReportWizard() {
               </button>
             </div>
             {d.emergency && (
-              <Notice tone="danger">
+              <Notice tone="hazard">
                 <strong>Jalankan prosedur darurat site sekarang.</strong> Hentikan unit, amankan area, dan hubungi ERT.
                 <br />
                 {site?.ertContact}
@@ -360,7 +360,7 @@ function ReportWizard() {
               Ada kebocoran besar, overheat ekstrem, atau rem/kemudi tidak berfungsi
             </label>
             {d.safetyFlag && (
-              <Notice tone="danger">
+              <Notice tone="hazard">
                 <strong>Hentikan dan amankan unit.</strong> Turunkan attachment, matikan engine, cabut kunci, dan jauhkan orang dari unit. Laporan otomatis menjadi P1.
               </Notice>
             )}

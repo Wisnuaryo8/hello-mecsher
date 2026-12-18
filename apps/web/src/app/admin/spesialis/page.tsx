@@ -155,7 +155,7 @@ function Roster() {
           </button>
         )}
       </div>
-      {del.isError && <Notice tone="danger">{errorText(del.error)}</Notice>}
+      {del.isError && <Notice tone="error">{errorText(del.error)}</Notice>}
       <div className={p.twoCol}>
         <section className={ui.card}>
           <div className={ui.band}>Jadwal on-call</div>

@@ -1,7 +1,10 @@
 /*
  * Tokens follow UT ACE (Tennovators) so Hello MecSher reads as the same product family:
  * yellow marks the one action or the current place, ink carries text and structure.
- * Red is reserved for P1 and breached SLA, so it keeps its alarm value.
+ * Urgency uses the mine site's own warning sign instead of another hue: the yellow and
+ * black hazard stripe (--hazard) on ink, for P1, breached SLA, stop work, physical risk,
+ * and emergencies. Red is used the way UT ACE uses it: error text and the invalid field
+ * border when an input or a request failed, never as a fill. There is no green.
  */
 :root {
   --yellow: #ffd501;
@@ -20,11 +23,9 @@
   --row: #f4f4f4;
   --surface: #f7f7f7;
   --divider: rgba(103, 103, 103, 0.3);
-  --danger: #c62828;
-  --danger-wash: #fdecec;
-  --ok: #1e6b3a;
-  --ok-wash: #e7f4ec;
+  --error: #d93535;
   --link: #014a97;
+  --hazard: repeating-linear-gradient(-45deg, var(--yellow) 0 6px, var(--ink) 6px 12px);
 
   --radius-card: 15px;
   --radius-ctl: 5.7px;

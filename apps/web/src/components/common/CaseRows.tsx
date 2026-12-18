@@ -51,7 +51,7 @@ export function CaseRows({
                   <StatusTag status={c.status} text={status} />
                   {!c.warrantyCovered && <WarrantyTag covered={false} label="Di luar cakupan Garansi Plus" />}
                   {c.dispatchStatus && <span className={`${ui.tag} ${ui.status}`}>Kunjungan: {DISPATCH_STATUS_LABEL[c.dispatchStatus]}</span>}
-                  {c.stopWorkActive && <span className={`${ui.tag} ${ui.statusWarn}`}>Stop work</span>}
+                  {c.stopWorkActive && <span className={`${ui.tag} ${ui.hazardTag}`}>Stop work</span>}
                   {c.outsideServiceHours && <span className={`${ui.tag} ${ui.status}`}>Di luar jam layanan</span>}
                 </div>
               </div>

@@ -29,7 +29,7 @@ export default function ClientUsers() {
         </button>
       </PageHead>
       {done && <Notice tone="ok">{done}</Notice>}
-      {toggle.isError && <Notice tone="danger">{errorText(toggle.error)}</Notice>}
+      {toggle.isError && <Notice tone="error">{errorText(toggle.error)}</Notice>}
       {q.isLoading && <Loading />}
       {q.isError && <ErrorBox error={q.error} onRetry={() => void q.refetch()} />}
       {q.data && q.data.users.length === 0 && <Empty title="Belum ada akun mekanik">Undang mekanik klien atau mitra agar mereka bisa melapor kerusakan.</Empty>}

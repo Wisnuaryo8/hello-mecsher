@@ -314,7 +314,7 @@ export function CaseView({ id, area, me }: { id: string; area: Area; me: Me }) {
           </button>
         </Notice>
       )}
-      {flash && <Notice tone="danger">{flash}</Notice>}
+      {flash && <Notice tone="error">{flash}</Notice>}
 
       {acts.length > 0 && (
         <section className={s.next} aria-label="Aksi berikutnya">

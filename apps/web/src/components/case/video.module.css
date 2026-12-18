@@ -66,13 +66,14 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #6fcf8e;
+  background: #d7d8de;
 }
 
 .quality[data-level="fair"]::before {
   background: var(--yellow);
 }
 
+/* Poor connection is a failure, so it takes the error red, lightened for the dark call screen. */
 .quality[data-level="poor"]::before {
   background: #ff6b6b;
 }
@@ -199,21 +200,24 @@
   color: var(--ink);
 }
 
+/* Stop work: yellow on the dark call screen, outlined so it never reads as a pressed toggle. */
 .ctlStop {
-  background: var(--danger);
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--yellow);
+  color: var(--yellow);
 }
 
 .ctlStop:hover {
-  background: #a92020;
+  background: rgba(255, 213, 1, 0.14);
 }
 
 .ctlEnd {
   background: #fff;
-  color: var(--danger);
+  color: var(--ink);
 }
 
 .ctlEnd:hover {
-  background: var(--danger-wash);
+  background: var(--surface);
 }
 
 .overlay :focus-visible {
@@ -244,9 +248,17 @@
   text-decoration: underline;
 }
 
-.bannerDanger {
-  background: var(--danger);
-  color: #fff;
+.bannerError {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px var(--error);
+}
+
+.bannerHazard {
+  padding-left: 26px;
+  background:
+    var(--hazard) 0 0 / 14px 100% no-repeat,
+    #fff;
+  font-weight: 600;
 }
 
 .editor {

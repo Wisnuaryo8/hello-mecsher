@@ -185,9 +185,12 @@ export function ErrorBox({ error, onRetry }: { error: unknown; onRetry?: () => v
   );
 }
 
-export function Notice({ tone = "info", children }: { tone?: "info" | "danger" | "ok"; children: ReactNode }) {
+const NOTICE_CLASS = { info: "", error: s.noticeError, hazard: s.noticeHazard, ok: s.noticeOk } as const;
+
+/** info: neutral hint. error: a request or input failed. hazard: a safety instruction for the unit. ok: done. */
+export function Notice({ tone = "info", children }: { tone?: keyof typeof NOTICE_CLASS; children: ReactNode }) {
   return (
-    <div className={`${s.notice} ${tone === "danger" ? s.noticeDanger : tone === "ok" ? s.noticeOk : ""}`} role={tone === "danger" ? "alert" : undefined}>
+    <div className={`${s.notice} ${NOTICE_CLASS[tone]}`} role={tone === "error" || tone === "hazard" ? "alert" : undefined}>
       <div>{children}</div>
     </div>
   );

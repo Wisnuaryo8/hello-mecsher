@@ -36,11 +36,11 @@ export default function Users() {
   const dq = useDeferredValue(q);
   const users = useQuery({ queryKey: ["users", dq], queryFn: () => api.get<User[]>(`/admin/users?q=${encodeURIComponent(dq)}`) });
   const [adding, setAdding] = useState(false);
-  const [msg, setMsg] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const toggle = useMutation({
     mutationFn: (u: User) => api.patch(`/admin/users/${u.id}`, { status: u.status === "ACTIVE" ? "DISABLED" : "ACTIVE" }),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["users"] }),
-    onError: (e) => setMsg({ tone: "danger", text: errorText(e) }),
+    onError: (e) => setMsg({ tone: "error", text: errorText(e) }),
   });
   if (!me) return <Loading />;
   return (

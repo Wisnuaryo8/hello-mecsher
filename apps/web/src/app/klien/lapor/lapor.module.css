@@ -129,8 +129,16 @@
 }
 
 .bigChoiceDanger[aria-checked="true"] {
-  border-color: var(--danger);
-  background: var(--danger-wash);
+  padding-top: 24px;
+  border-color: var(--ink);
+  background:
+    var(--hazard) 0 0 / 100% 8px no-repeat,
+    var(--ink);
+  color: #fff;
+}
+
+.bigChoiceDanger[aria-checked="true"] span {
+  color: #d7d8de;
 }
 
 .chipInput {

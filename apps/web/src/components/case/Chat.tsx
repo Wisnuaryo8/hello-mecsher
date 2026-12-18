@@ -245,7 +245,7 @@ function MessageRow({ m, mine, read, onRetry }: { m: Message; mine: boolean; rea
         {m.attachment && <Attachment a={m.attachment} />}
       </div>
       {m.failed && (
-        <button type="button" className={ui.ghost} onClick={onRetry} style={{ color: "var(--danger)" }}>
+        <button type="button" className={ui.ghost} onClick={onRetry} style={{ color: "var(--error)" }}>
           Gagal terkirim. Kirim ulang
         </button>
       )}
@@ -282,7 +282,7 @@ function CardMessage({ m }: { m: Message }) {
   if (kind === "REPORT_SUMMARY")
     return (
       <div className={s.card}>
-        <div className={s.cardBand} data-tone={c.priority === "P1" ? "danger" : undefined}>
+        <div className={s.cardBand} data-tone={c.priority === "P1" ? "hazard" : undefined}>
           <span>Ringkasan laporan</span>
           <span>{time}</span>
         </div>
@@ -295,14 +295,14 @@ function CardMessage({ m }: { m: Message }) {
           <span>
             HM {String(c.hourMeter ?? "-")} · {str("warranty")}
           </span>
-          {c.emergency === true && <strong style={{ color: "var(--danger)" }}>Pelapor menandai ada cedera, api, atau bahaya langsung.</strong>}
+          {c.emergency === true && <strong className={s.hazardNote}>Pelapor menandai ada cedera, api, atau bahaya langsung.</strong>}
         </div>
       </div>
     );
   if (kind === "GUIDED_STEP")
     return (
       <div className={s.card}>
-        <div className={s.cardBand} data-tone={c.riskLevel === "PHYSICAL" ? "danger" : "ink"}>
+        <div className={s.cardBand} data-tone={c.riskLevel === "PHYSICAL" ? "hazard" : "ink"}>
           <span>
             Langkah {String(c.seq ?? "")} · {str("riskLabel")}
           </span>

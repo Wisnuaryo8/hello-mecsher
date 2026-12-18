@@ -47,15 +47,16 @@
   background: var(--surface);
 }
 
+/* Stop and destructive actions: the primary button inverted, yellow on ink like a site warning sign. */
 .danger {
-  background: var(--danger);
-  color: #fff;
+  background: var(--ink);
+  color: var(--yellow);
 }
 .danger:hover {
-  background: #a92020;
+  background: var(--ink-soft);
 }
 .danger:active {
-  background: #8f1a1a;
+  background: #14171d;
 }
 
 .ghost {
@@ -135,6 +136,17 @@
   box-shadow: var(--shadow-card);
   padding: 20px;
   min-width: 0;
+}
+
+/* Safety notes and emergency contacts: ink outline with the hazard stripe along the top. */
+.hazardCard {
+  padding-top: 30px;
+  background:
+    var(--hazard) 0 0 / 100% 8px no-repeat,
+    #fff;
+  box-shadow:
+    var(--shadow-card),
+    inset 0 0 0 2px var(--ink);
 }
 
 .cardFlat {
@@ -246,7 +258,7 @@
   font-family: var(--font-sf);
   font-size: 12.5px;
   line-height: 18px;
-  color: var(--danger);
+  color: var(--error);
 }
 
 .input,
@@ -297,7 +309,7 @@
 .input[aria-invalid="true"],
 .select[aria-invalid="true"],
 .textarea[aria-invalid="true"] {
-  border-color: var(--danger);
+  border-color: var(--error);
 }
 
 .input::placeholder,
@@ -412,22 +424,31 @@
   white-space: nowrap;
 }
 
-.p1 {
-  background: var(--danger);
-  color: #fff;
+/*
+ * Priority reads as one ink scale, heaviest first. P1 carries the hazard stripe, the same
+ * mark as stop work and a breached SLA, so "critical" looks the same everywhere.
+ */
+.p1,
+.hazardTag {
+  padding-left: 16px;
+  background:
+    var(--hazard) 0 0 / 8px 100% no-repeat,
+    var(--ink);
+  color: var(--yellow);
 }
 .p2 {
   background: var(--ink);
   color: #fff;
 }
 .p3 {
-  background: var(--yellow);
+  background: #fff;
   color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .p4 {
   background: #fff;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--line);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .status {
@@ -442,26 +463,30 @@
   box-shadow: inset 0 0 0 1px var(--gold);
 }
 
-.statusDone {
-  background: var(--ok-wash);
-  color: var(--ok);
-}
-
-.statusWarn {
-  background: var(--danger-wash);
-  color: var(--danger);
-}
-
+/* Done and covered are the calm, normal outcome: ink text with a check, no extra hue. */
+.statusDone,
 .warranty {
-  background: var(--ok-wash);
-  color: var(--ok);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
-/* Neutral on purpose: red is reserved for P1, breached SLA, and stop work. */
+.statusDone::before,
+.warranty::before {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Not covered: a dashed outline, the absence of the check, with the words saying why. */
 .warrantyOff {
   background: var(--row);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line);
+  outline: 1px dashed var(--muted);
+  outline-offset: -1px;
 }
 
 /* ---------- SLA countdown ---------- */
@@ -487,7 +512,19 @@
 }
 
 .sla[data-level="breach"] b {
-  color: var(--danger);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+
+.sla[data-level="breach"] b::before {
+  content: "";
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--hazard);
 }
 
 .sla[data-level="paused"] b {
@@ -568,11 +605,12 @@
 }
 
 .stateError {
-  background: var(--danger-wash);
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .stateError strong {
-  color: var(--danger);
+  color: var(--error);
 }
 
 .loading {
@@ -613,16 +651,49 @@
   line-height: 21px;
 }
 
-.noticeDanger {
-  background: var(--danger-wash);
-  box-shadow: inset 0 0 0 1px var(--danger);
-  color: #5c1010;
+/* A request or an input failed: white, red outline, red lead text. */
+.noticeError {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--error);
+  color: var(--ink);
+}
+
+.noticeError strong {
+  color: var(--error);
+}
+
+/* Safety: what to do about a hazard at the unit. Ink with the hazard stripe on top. */
+.noticeHazard {
+  padding-top: 20px;
+  background:
+    var(--hazard) 0 0 / 100% 8px no-repeat,
+    var(--ink);
+  box-shadow: none;
+  color: #fff;
+}
+
+.noticeHazard strong {
+  color: var(--yellow);
+}
+
+.noticeHazard :is(a, button) {
+  color: var(--yellow);
 }
 
 .noticeOk {
-  background: var(--ok-wash);
-  box-shadow: inset 0 0 0 1px #9cc9ab;
-  color: #12401f;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+
+.noticeOk::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  background: var(--ink);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.5 2.5L10 3.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .notice strong {
@@ -720,6 +791,20 @@
 
 .table tbody tr:hover {
   background: var(--yellow-wash);
+}
+
+/* SLA about to run out: yellow wash. SLA breached: grey row with the hazard stripe on its edge. */
+.table tbody tr[data-sla="near"] {
+  background: var(--yellow-wash);
+}
+
+.table tbody tr[data-sla="breach"] {
+  background: var(--row);
+}
+
+.table tbody tr[data-sla="breach"] td:first-child {
+  padding-left: 18px;
+  background: var(--hazard) 0 0 / 8px 100% no-repeat;
 }
 
 .mono {

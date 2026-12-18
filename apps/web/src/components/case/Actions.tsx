@@ -221,7 +221,7 @@ export function ProposeOnsiteDialog({ open, onClose, c, mustOnsiteItemId }: { op
         }}
       >
         {item && (
-          <Notice tone="danger">
+          <Notice tone="hazard">
             Pekerjaan wajib on-site: <strong>{field.data?.mustOnsite.find((m) => m.id === item)?.label ?? "dipilih"}</strong>. Kriteria E1 terisi otomatis.
           </Notice>
         )}

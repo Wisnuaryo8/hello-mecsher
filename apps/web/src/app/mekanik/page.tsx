@@ -65,7 +65,7 @@ export default function MekanikHome() {
         </div>
       </section>
 
-      {error && <Notice tone="danger">{error}</Notice>}
+      {error && <Notice tone="error">{error}</Notice>}
 
       <div className={p.sectionHead}>
         <h2>Penawaran kasus</h2>

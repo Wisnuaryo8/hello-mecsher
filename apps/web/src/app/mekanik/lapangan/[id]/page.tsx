@@ -79,7 +79,7 @@ export default function FieldMode() {
         ))}
       </ol>
 
-      {error && <Notice tone="danger">{error}</Notice>}
+      {error && <Notice tone="error">{error}</Notice>}
       {info && <Notice>{info}</Notice>}
 
       <div className={ui.stack} style={{ marginTop: 12 }}>
@@ -97,7 +97,7 @@ export default function FieldMode() {
               <ul>
                 {readinessKeys.map((k) => (
                   <li key={k} className={ui.check} style={{ minHeight: 32, padding: "4px 0" }}>
-                    <span aria-hidden style={{ width: 22, color: d.readiness?.[k] ? "var(--ok)" : "var(--danger)", fontWeight: 700 }}>
+                    <span aria-hidden style={{ width: 22, color: d.readiness?.[k] ? "var(--ink)" : "var(--olive)", fontWeight: 700 }}>
                       {d.readiness?.[k] ? "✓" : "!"}
                     </span>
                     {READINESS_LABEL[k]}

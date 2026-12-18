@@ -319,9 +319,9 @@ function CsvDialog({ onClose }: { onClose: () => void }) {
         <Field label="Isi CSV" htmlFor="csv">
           <textarea id="csv" className={ui.textarea} rows={6} value={csv} onChange={(e) => setCsv(e.target.value)} style={{ fontFamily: "var(--font-mono, monospace)" }} />
         </Field>
-        {error && <Notice tone="danger">{error}</Notice>}
+        {error && <Notice tone="error">{error}</Notice>}
         {result && (
-          <Notice tone={result.errors.length ? "danger" : "ok"}>
+          <Notice tone={result.errors.length ? "error" : "ok"}>
             {result.created} unit baru, {result.updated} diperbarui, {result.errors.length} baris gagal.
             {result.errors.length > 0 && (
               <ul style={{ marginTop: 6 }}>

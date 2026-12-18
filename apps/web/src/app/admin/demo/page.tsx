@@ -17,7 +17,7 @@ export default function Demo() {
   const outbox = useQuery({ queryKey: ["outbox"], queryFn: () => api.get<Mail[]>("/admin/demo/outbox"), refetchInterval: 15_000 });
   const [scale, setScale] = useState<string | null>(null);
   const [confirm, setConfirm] = useState(false);
-  const [msg, setMsg] = useState<{ tone: "ok" | "danger"; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
   const [open, setOpen] = useState<Mail | null>(null);
 
   const reset = useMutation({
@@ -27,7 +27,7 @@ export default function Demo() {
       setMsg({ tone: "ok", text: "Data demo dikembalikan ke kondisi awal (Lampiran B)." });
       void qc.invalidateQueries();
     },
-    onError: (e) => setMsg({ tone: "danger", text: errorText(e) }),
+    onError: (e) => setMsg({ tone: "error", text: errorText(e) }),
   });
   const setTime = useMutation({
     mutationFn: (v: number) => api.put("/admin/demo/time-scale", { scale: v }),
@@ -37,7 +37,7 @@ export default function Demo() {
       void qc.invalidateQueries({ queryKey: ["settings"] });
       void qc.invalidateQueries({ queryKey: ["board"] });
     },
-    onError: (e) => setMsg({ tone: "danger", text: errorText(e) }),
+    onError: (e) => setMsg({ tone: "error", text: errorText(e) }),
   });
 
   if (settings.isLoading) return <Loading />;
@@ -61,7 +61,7 @@ export default function Demo() {
             onSubmit={(e) => {
               e.preventDefault();
               const v = Number(value);
-              if (!Number.isInteger(v) || v < 1 || v > max) return setMsg({ tone: "danger", text: `Isi angka bulat 1 sampai ${max}.` });
+              if (!Number.isInteger(v) || v < 1 || v > max) return setMsg({ tone: "error", text: `Isi angka bulat 1 sampai ${max}.` });
               setTime.mutate(v);
             }}
           >

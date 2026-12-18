@@ -109,7 +109,7 @@ function ListEditor({ title, hint, settingKey, items, canEdit, wrap }: { title: 
       </ol>
       {canEdit && (
         <div className={ui.stack} style={{ marginTop: 12 }}>
-          {error && <Notice tone="danger">{error}</Notice>}
+          {error && <Notice tone="error">{error}</Notice>}
           {saved && <Notice tone="ok">Tersimpan dan tercatat di audit log.</Notice>}
           <div className={ui.actionsStart}>
             <button type="button" className={ui.secondary} onClick={() => setDraft([...list, { id: newId().slice(0, 8), label: "" }])}>

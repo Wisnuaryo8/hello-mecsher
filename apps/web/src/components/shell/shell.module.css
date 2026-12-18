@@ -104,8 +104,8 @@
   place-items: center;
   border: 1.5px solid #fff;
   border-radius: 10px;
-  background: var(--danger);
-  color: #fff;
+  background: var(--yellow);
+  color: var(--ink);
   font-family: var(--font-sf);
   font-weight: 700;
   font-size: 10.5px;
@@ -410,8 +410,10 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-left: var(--sidebar-w);
-  padding: 10px 32px;
-  background: var(--danger);
+  padding: 10px 32px 16px;
+  background:
+    var(--hazard) 0 100% / 100% 6px no-repeat,
+    var(--ink);
   color: #fff;
   font-weight: 600;
   font-size: 14.5px;
@@ -423,13 +425,13 @@
   align-items: center;
   padding: 0 14px;
   border-radius: 5px;
-  background: #fff;
-  color: var(--danger);
+  background: var(--yellow);
+  color: var(--ink);
   font-weight: 700;
 }
 
 .alarm a:hover {
-  background: var(--danger-wash);
+  background: #f2c900;
 }
 
 .terms {
